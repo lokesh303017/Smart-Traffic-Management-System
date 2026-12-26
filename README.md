@@ -414,6 +414,17 @@ TRAFFIC_ADMIN_PASSWORD=replace_with_a_unique_password_of_at_least_12_characters
 
 Relative file paths resolve from the project root. A configured administrator password is applied during startup provisioning.
 
+### Streamlit Community Cloud secrets
+
+Do not upload a `.env` file to Community Cloud. In the deployed app, open **Settings > Secrets** and add the following TOML, replacing the password placeholder with a private password of at least 12 characters:
+
+```toml
+TRAFFIC_ADMIN_USERNAME = "your-admin-name"
+TRAFFIC_ADMIN_PASSWORD = "replace-with-a-private-password-of-12-or-more-characters"
+```
+
+Save the secrets and reboot the app. Environment variables still take precedence when both configuration sources are available.
+
 ## 17. How to Run the Application
 
 From the project root, with the virtual environment activated:

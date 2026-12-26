@@ -6,8 +6,25 @@ import hmac
 import os
 import secrets
 
+import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 from sqlalchemy import select
 from src.database import SessionLocal, User, init_db, log_activity
+
+
+def _configured_value(name: str, default: str = "") -> str:
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        value = st.secrets.get(name, default)
+    except StreamlitSecretNotFoundError:
+        return default
+    if value is None:
+        return default
+    if not isinstance(value, str):
+        raise ValueError(f"{name} must be a string.")
+    return value
 
 
 def hash_password(password: str) -> str:
@@ -31,14 +48,14 @@ def verify_password(password: str, stored: str) -> bool:
 
 def provision_admin() -> None:
     init_db()
-    username = os.getenv("TRAFFIC_ADMIN_USERNAME", "admin").strip()
-    password = os.getenv("TRAFFIC_ADMIN_PASSWORD", "")
+    username = _configured_value("TRAFFIC_ADMIN_USERNAME", "admin").strip()
+    password = _configured_value("TRAFFIC_ADMIN_PASSWORD")
     if not username or len(username) > 80:
         raise ValueError("TRAFFIC_ADMIN_USERNAME must contain 1 to 80 characters.")
     if len(password) < 12:
         raise ValueError(
             "TRAFFIC_ADMIN_PASSWORD must contain at least 12 characters. "
-            "Update .env and restart the application."
+            "Set it in .env or Streamlit Community Cloud app Settings > Secrets, then restart."
         )
     with SessionLocal() as db:
         existing = db.scalar(select(User).where(User.username == username))

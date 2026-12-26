@@ -23,6 +23,15 @@ notepad .env
 
 Set `TRAFFIC_ADMIN_USERNAME` and a unique `TRAFFIC_ADMIN_PASSWORD` of at least 12 characters. Keep `.env` private.
 
+## Streamlit Community Cloud
+
+The local `.env` file is not deployed with the application. In Community Cloud, open the app's **Settings > Secrets** and add TOML entries for `TRAFFIC_ADMIN_USERNAME` and `TRAFFIC_ADMIN_PASSWORD`. The password must be at least 12 characters. Save the settings and reboot the app; do not commit real credentials.
+
+```toml
+TRAFFIC_ADMIN_USERNAME = "your-admin-name"
+TRAFFIC_ADMIN_PASSWORD = "replace-with-a-private-password-of-12-or-more-characters"
+```
+
 ## Optional packages
 
 ```powershell

@@ -19,7 +19,10 @@ try:
 except ValueError as exc:
     st.set_page_config(page_title="Configuration required", layout="centered", page_icon="⚠")
     st.error(str(exc))
-    st.info("Copy .env.example to .env, set TRAFFIC_ADMIN_USERNAME and TRAFFIC_ADMIN_PASSWORD, then restart.")
+    st.info(
+        "Local: set TRAFFIC_ADMIN_USERNAME and TRAFFIC_ADMIN_PASSWORD in .env. "
+        "Streamlit Community Cloud: add both keys under app Settings > Secrets, then reboot."
+    )
     st.stop()
 
 st.set_page_config(page_title="AI Smart City Traffic Intelligence", layout="wide", page_icon="🚦")

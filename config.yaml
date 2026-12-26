@@ -1,0 +1,15 @@
+app:
+  name: AI Smart City Traffic Intelligence and Management System
+  environment: research
+security:
+  session_timeout_minutes: 60
+  retention_days: 90
+vision:
+  model_path: models/yolo-weights.pt
+  confidence: 0.35
+  image_size: 960
+  frame_stride: 3
+  allowed_video_extensions: [mp4, avi, mov]
+analytics:
+  density_low_max: 0.15
+  density_moderate_max: 0.35

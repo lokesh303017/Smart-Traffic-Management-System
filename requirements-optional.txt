@@ -1,0 +1,10 @@
+# Install only for the workflows you need; model weights are deliberately not downloaded.
+opencv-python-headless>=4.10,<5
+ultralytics>=8.3,<9
+easyocr>=1.7,<2
+torch>=2.4
+folium>=0.18,<1
+streamlit-folium>=0.24,<1
+xgboost>=2.1,<4
+shap>=0.46,<1
+playwright>=1.55,<2
